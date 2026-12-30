@@ -10,7 +10,7 @@ Find upcoming events in the user's area that their regular feeds probably miss, 
 ## Before you search
 
 1. Work out the area. Use the one the user named. If they didn't name one, ask once, then go on.
-2. Read the listing schema. Use the project's own if it has one. Otherwise use [the bundled schema](templates/listing.schema.json), with [the example file](templates/example-candidates.json) as a sample. Both are in this skill's own folder. Use only fields the schema has and only the values it allows for `eventType` and `eventCost`.
+2. Read the listing schema. Use the project's own if it has one. Otherwise use [the bundled schema](templates/listing.schema.json), with [the example file](templates/example-candidates.json) as a sample. Both are in this skill's own folder. Use only fields the schema has. If it lists allowed values for a field, use only those.
 3. Skip any source the user says their site already pulls automatically: it's covered.
 4. Work out D, today's date in the area's own time zone (not UTC).
 
@@ -39,6 +39,8 @@ Event pages stay up long after the event. Before you keep an event, prove the pa
 - If the page gives a year, it has to be the right one.
 - If it gives neither, look for the full date on another page of the organizer's site. If you can't find one, leave the event out.
 
+If a calendar shows only past dates, you may have an old copy of the page. Don't use it. Look for the current page, and if you can't find one, name that calendar in the hand-over as not checked.
+
 Keep a list of everything you leave out, with the reason, for the hand-over.
 
 ## Write the candidates file
@@ -51,7 +53,7 @@ With the bundled schema, every record has:
 - `title`, `startDate` (and `endDate` if stated) as UTC ISO strings that convert back to the organizer's stated local time.
 - `venueName` and `address` copied from the organizer's page.
 - `town`, and `county` or area if the schema has one.
-- `eventType`, `eventCost` from the allowed values; `costNote` for the price as the organizer states it.
+- `eventType` as a short plain name such as Workshop or Concert, and `eventCost` from the allowed values; `costNote` for the price as the organizer states it.
 - `sources`: at least one `{ "title": "<Publisher>: <page>", "url": "<organizer page>" }`. The title may be shown publicly, so keep it short and never a quote.
 - `lat`/`lng`: a real geocoding result, or `0` and `0`. Never estimate or type coordinates.
 - Ages only if the organizer's page states them.
