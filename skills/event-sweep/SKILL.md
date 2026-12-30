@@ -9,9 +9,9 @@ Find upcoming events in the user's area that their regular feeds probably miss, 
 
 ## Before you search
 
-1. Work out the area. Use the one the user named, or the one in the project's CLAUDE.md. If neither gives one, ask once, then go on.
-2. Read the listing schema. Use the project's own if it has one. Otherwise use `${CLAUDE_SKILL_DIR}/templates/listing.schema.json`, with `${CLAUDE_SKILL_DIR}/templates/example-candidates.json` as a sample. Use only fields the schema has and only the values it allows for `eventType` and `eventCost`.
-3. Read the list of sources the project already pulls automatically, if it has one (often an `event-calendars/` folder or a list in CLAUDE.md). Skip those sources: they're covered.
+1. Work out the area. Use the one the user named. If they didn't name one, ask once, then go on.
+2. Read the listing schema. Use the project's own if it has one. Otherwise use [the bundled schema](templates/listing.schema.json), with [the example file](templates/example-candidates.json) as a sample. Both are in this skill's own folder. Use only fields the schema has and only the values it allows for `eventType` and `eventCost`.
+3. Skip any source the user says their site already pulls automatically: it's covered.
 4. Work out D, today's date in the area's own time zone (not UTC).
 
 ## Search
