@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate listing",
+  "description": "The shape every agent writes into data/candidates/. Shared fields first, then fields per listing type. Rename the types and value lists to fit your guide.",
+  "type": "object",
+  "required": ["sourceId", "source", "targetType", "title", "lat", "lng"],
+  "properties": {
+    "sourceId": { "type": "string", "description": "Stable and unique within a file, e.g. sweep-<host>-<slug>-<date>." },
+    "source": { "type": "string", "enum": ["sweep", "finder", "feed", "manual", "submission"] },
+    "targetType": { "type": "string", "enum": ["park", "activity", "camp", "league", "event"] },
+    "title": { "type": "string" },
+    "description": { "type": "string", "description": "2 or 3 plain sentences, written fresh, never copied." },
+    "address": { "type": "string", "description": "Exactly as the owner's page gives it." },
+    "town": { "type": "string" },
+    "county": { "type": "string" },
+    "lat": { "type": "number", "description": "From a geocoding result, or 0 when not yet geocoded. Never estimated." },
+    "lng": { "type": "number" },
+    "website": { "type": "string", "format": "uri", "description": "The owner's own site." },
+    "phone": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 120, "description": "Public label, 'Publisher: page'. Never a quote." },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "ageRangeText": { "type": "string", "description": "Only when the owner's page states ages." },
+    "operatingHours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "day": { "type": "string" }, "open": { "type": "string" }, "close": { "type": "string" } }
+      }
+    },
+
+    "category": { "type": "string", "description": "activity: from your one value list, e.g. Indoor Playground, Farm, Museum." },
+    "indoorOutdoor": { "type": "string", "enum": ["Indoor", "Outdoor", "Both"] },
+    "cost": { "type": "string" },
+    "seasons": { "type": "array", "items": { "type": "string" } },
+
+    "parkType": { "type": "string" },
+    "amenities": { "type": "array", "items": { "type": "string" } },
+
+    "campType": { "type": "string", "enum": ["Day Camp", "Sleepaway", "Specialty"] },
+    "sessionDates": { "type": "string" },
+    "costRange": { "type": "string" },
+    "registrationUrl": { "type": "string", "format": "uri" },
+
+    "sport": { "type": "string" },
+    "season": { "type": "string" },
+
+    "eventType": { "type": "string", "description": "From your one value list, e.g. Festival, Show, Workshop, Holiday, Storytime." },
+    "startDate": { "type": "string", "format": "date-time", "description": "UTC ISO instant that converts back to the organizer's stated local time." },
+    "endDate": { "type": "string", "format": "date-time" },
+    "cadence": { "type": "string", "enum": ["once", "weekly", "monthly", "annual", "irregular"] },
+    "venueName": { "type": "string" },
+    "eventCost": { "type": "string", "enum": ["Free", "Paid", "Donation", "Unknown"] },
+    "costNote": { "type": "string", "description": "The price as the organizer states it." }
+  }
+}

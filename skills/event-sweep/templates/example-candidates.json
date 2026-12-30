@@ -1,0 +1,29 @@
+[
+  {
+    "sourceId": "sweep-examplelibrary-org-winter-storytime-2027-01-09",
+    "source": "sweep",
+    "targetType": "event",
+    "title": "Winter Storytime and Craft",
+    "description": "A half-hour of picture books followed by a snowflake craft. Registration opens a week before at the library's website.",
+    "startDate": "2027-01-09T15:30:00.000Z",
+    "endDate": "2027-01-09T16:15:00.000Z",
+    "cadence": "once",
+    "venueName": "Example Public Library",
+    "address": "100 Main Street, Exampletown, NY 11700",
+    "town": "Exampletown",
+    "county": "Example County",
+    "lat": 0,
+    "lng": 0,
+    "eventType": "Storytime",
+    "eventCost": "Free",
+    "costNote": "Free, registration required",
+    "ageRangeText": "Ages 3 to 6",
+    "website": "https://www.examplelibrary.org/events/winter-storytime",
+    "sources": [
+      {
+        "title": "Example Public Library: Events",
+        "url": "https://www.examplelibrary.org/events/winter-storytime"
+      }
+    ]
+  }
+]

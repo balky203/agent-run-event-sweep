@@ -1,0 +1,21 @@
+{
+  "name": "agent-run-event-sweep",
+  "displayName": "Agent-Run Event Sweep",
+  "version": "1.0.0",
+  "description": "Finds upcoming local events that calendar feeds miss, checks each date on the organizer's own page, and writes one file of drafts for you to approve. It never publishes.",
+  "author": {
+    "name": "The Agent-Run Playbook",
+    "email": "hello@agentrunplaybook.com",
+    "url": "https://www.agentrunplaybook.com/"
+  },
+  "homepage": "https://www.agentrunplaybook.com/",
+  "license": "MIT",
+  "keywords": [
+    "events",
+    "local-events",
+    "community-calendar",
+    "newsletter",
+    "directory"
+  ],
+  "icon": "./logo.png"
+}
